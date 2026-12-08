@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: 'Quicksand', system-ui, sans-serif;
+  
+  --color-primary: #1B84FF;
+  --color-primary-hover: #0A6FE0;
+  --color-primary-light: #E8F1FF;
+
+  /* Template ka exact Dark Mode (Rich Charcoal) */
+  --color-dark-app: #16191D; /* Page Background */
+  --color-dark-sidebar: #1A1D21; /* Sidebar Background */
+  --color-dark-card: #22262B; /* Card Background */
+
+  /* Template ka exact Light Mode */
+  --color-app-bg: #F4F6F8; 
+  --color-sidebar-bg: #FFFFFF;
+  --color-card-bg: #FFFFFF;
+  --color-text-main: #1F2937;
+  --color-text-muted: #8A94A6;
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--color-app-bg);
+  color: var(--color-text-main);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark body {
+  background-color: var(--color-dark-app);
+  color: #ffffff;
+}
+
+@layer components {
+  .card-base {
+    background-color: var(--color-card-bg);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border: 1px solid #E5E7EB;
+    transition: all 0.2s ease;
+  }
+  html.dark .card-base {
+    background-color: var(--color-dark-card);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    border: 1px solid #2C3035;
+  }
+
+  /* Inputs Fix */
+  .input-base {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    background-color: #F9FAFB; 
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s;
+  }
+  .input-base:focus {
+    border-color: var(--color-primary);
+    background-color: #FFFFFF;
+  }
+  html.dark .input-base {
+    border-color: #374151;
+    background-color: #1A1D21 !important; 
+    color: #ffffff !important;            
+  }
+  html.dark .input-base:focus {
+    border-color: var(--color-primary);
+    background-color: #1A1D21 !important;
+  }
+
+  /* Primary Buttons */
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background-color: var(--color-primary-hover);
+  }
+}
