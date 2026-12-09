@@ -4,27 +4,24 @@
 
 @theme {
   --font-sans: 'Quicksand', system-ui, sans-serif;
-  
   --color-primary: #1B84FF;
   --color-primary-hover: #0A6FE0;
   --color-primary-light: #E8F1FF;
-
-  /* Template ka exact Dark Mode (Rich Charcoal) */
-  --color-dark-app: #16191D; /* Page Background */
-  --color-dark-sidebar: #1A1D21; /* Sidebar Background */
-  --color-dark-card: #22262B; /* Card Background */
-
-  /* Template ka exact Light Mode */
+  
+  /* Colors */
   --color-app-bg: #F4F6F8; 
   --color-sidebar-bg: #FFFFFF;
   --color-card-bg: #FFFFFF;
   --color-text-main: #1F2937;
   --color-text-muted: #8A94A6;
+  
+  /* Dark Mode (Template se match kiya) */
+  --color-dark-app: #16191D; 
+  --color-dark-sidebar: #1A1D21;
+  --color-dark-card: #22262B;
 }
 
-html {
-  font-family: var(--font-sans);
-}
+html { font-family: var(--font-sans); }
 
 body {
   background-color: var(--color-app-bg);
@@ -39,20 +36,30 @@ html.dark body {
 }
 
 @layer components {
+  /* PREMIUM CARD STYLING (Template jaisa glow aur border) */
   .card-base {
     background-color: var(--color-card-bg);
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 16px;
     border: 1px solid #E5E7EB;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
     transition: all 0.2s ease;
   }
   html.dark .card-base {
     background-color: var(--color-dark-card);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    border: 1px solid #2C3035;
+    border: 1px solid #2C3035; /* Halki si white/grey border */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Depth ke liye shadow */
   }
 
-  /* Inputs Fix */
+  /* Hover karne pe card thoda upar uthega */
+  .card-base:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  }
+  html.dark .card-base:hover {
+    border-color: #3B4048;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  }
+
   .input-base {
     width: 100%;
     padding: 12px 16px;
@@ -70,7 +77,7 @@ html.dark body {
     background-color: #FFFFFF;
   }
   html.dark .input-base {
-    border-color: #374151;
+    border-color: #3E3E4A;
     background-color: #1A1D21 !important; 
     color: #ffffff !important;            
   }
@@ -79,7 +86,6 @@ html.dark body {
     background-color: #1A1D21 !important;
   }
 
-  /* Primary Buttons */
   .btn-primary {
     background-color: var(--color-primary);
     color: #ffffff;
@@ -92,5 +98,6 @@ html.dark body {
   }
   .btn-primary:hover {
     background-color: var(--color-primary-hover);
+    box-shadow: 0 4px 15px rgba(27, 132, 255, 0.4);
   }
 }
