@@ -3,7 +3,7 @@
 A modern, fully responsive Task Manager application built with React and Vite. This project is inspired by the "Taskboard - Task Manager Dashboard" Figma template and focuses on clean UI, user-friendly functionality, and data persistence.
 
 ## 🚀 Live Demo
-*   **Live URL:** [Add your Vercel/Netlify link here after deployment]
+*   **Live URL:** https://task-manager-iota-ten-73.vercel.app
 *   **GitHub Repo:** github.com/hashimaq/task-manager
 
 ## ✨ Features
