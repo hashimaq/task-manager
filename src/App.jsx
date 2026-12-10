@@ -3,6 +3,8 @@ import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import TaskForm from './components/TaskForm'; 
 import HomeView from './components/HomeView'; 
+import AnalyticsView from './components/AnalyticsView';
+import TrashView from './components/TrashView';
 import useTaskManager from './hooks/useTaskManager'; 
 
 function App() {
@@ -10,11 +12,15 @@ function App() {
   const [editingTask, setEditingTask] = useState(null); 
   const [isDark, setIsDark] = useState(true);
   const [activeTab, setActiveTab] = useState('home'); 
+  
+  // Mobile Sidebar State
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const { 
     tasks, filter, setFilter, sortBy, setSortBy, visibleTasks,
     handleSaveTask, handleDeleteTask, handleToggleComplete,
-    searchQuery, setSearchQuery 
+    searchQuery, setSearchQuery, handleReorderTasks,
+    trash, handleRestoreTask, handleEmptyTrash
   } = useTaskManager();
 
   useEffect(() => {
@@ -35,43 +41,43 @@ function App() {
 
   return (
     <div className="flex min-h-screen bg-app-bg dark:bg-dark-app transition-colors relative">
-      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+      
+      <Sidebar 
+        activeTab={activeTab} 
+        setActiveTab={setActiveTab} 
+        isOpen={isSidebarOpen} 
+        onClose={() => setIsSidebarOpen(false)} 
+      />
       
       <div className="flex-1 flex flex-col min-w-0">
         <Header 
-          isDark={isDark} 
-          toggleTheme={() => setIsDark(!isDark)} 
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
+          isDark={isDark} toggleTheme={() => setIsDark(!isDark)} 
+          searchQuery={searchQuery} setSearchQuery={setSearchQuery}
+          onMenuClick={() => setIsSidebarOpen(true)} // Hamburger click
         />
         
-        <main className="flex-1 p-6 md:p-8 overflow-y-auto max-w-7xl mx-auto w-full">
+        <main className="flex-1 p-4 md:p-8 overflow-y-auto max-w-7xl mx-auto w-full">
           
           {activeTab === 'home' && (
             <HomeView 
-              tasks={tasks}
-              filter={filter} setFilter={setFilter}
-              sortBy={sortBy} setSortBy={setSortBy}
-              visibleTasks={visibleTasks}
-              searchQuery={searchQuery}
+              tasks={tasks} filter={filter} setFilter={setFilter} sortBy={sortBy} setSortBy={setSortBy}
+              visibleTasks={visibleTasks} searchQuery={searchQuery}
               onCreateClick={() => { setEditingTask(null); setIsFormOpen(true); }}
-              onDelete={handleDeleteTask}
-              onToggleComplete={handleToggleComplete}
-              onEdit={handleEditClick}
+              onDelete={handleDeleteTask} onToggleComplete={handleToggleComplete} onEdit={handleEditClick}
+              onReorder={handleReorderTasks}
             />
           )}
 
           {activeTab === 'analytics' && (
-            <div className="text-center h-[70vh] flex flex-col items-center justify-center">
-               <h2 className="text-2xl font-bold dark:text-white">Analytics Coming Soon</h2>
-               <button onClick={() => setActiveTab('home')} className="btn-primary mt-4">Go Back</button>
-            </div>
+            <AnalyticsView tasks={tasks} />
           )}
+          
           {activeTab === 'trash' && (
-            <div className="text-center h-[70vh] flex flex-col items-center justify-center">
-               <h2 className="text-2xl font-bold dark:text-white">Trash is Empty</h2>
-               <button onClick={() => setActiveTab('home')} className="btn-primary mt-4">Go Back</button>
-            </div>
+            <TrashView 
+              trash={trash} 
+              onRestore={handleRestoreTask} 
+              onEmptyTrash={handleEmptyTrash} 
+            />
           )}
 
           {isFormOpen && (

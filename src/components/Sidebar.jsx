@@ -1,92 +1,73 @@
-import { Home, Bell, MessageSquare, BarChart2, Settings, Trash2, LogOut, Aperture } from 'lucide-react';
+import { Home, Bell, MessageSquare, BarChart2, Settings, Trash2, LogOut, Layers, X } from 'lucide-react';
 
-function Sidebar({ activeTab, setActiveTab }) { // toggleTheme prop hata diya
+function Sidebar({ activeTab, setActiveTab, isOpen, onClose }) {
   
-  const handleDummyClick = (e, feature) => {
-    e.preventDefault();
-    alert(`${feature} is not part of the current assignment scope. Focus is on Task Management!`);
+  const handleTabClick = (tab) => {
+    setActiveTab(tab);
+    if (onClose) onClose(); // Mobile pe click karne ke baad menu band ho jaye
   };
 
   return (
-    <aside className="hidden md:flex w-20 bg-sidebar-bg dark:bg-dark-sidebar flex-col items-center py-6 border-r border-gray-200 dark:border-gray-800 transition-colors h-screen sticky top-0 z-20">
-      
-      {/* LOGO */}
-      <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-white mb-10 shadow-lg shadow-primary/40 cursor-pointer hover:scale-105 transition-transform" title="Taskboard">
-        <Aperture size={28} strokeWidth={2.5} />
-      </div>
+    <>
+      {/* Mobile Overlay (Peeche ka kaala parda) */}
+      {isOpen && (
+        <div 
+          className="fixed inset-0 bg-black/50 z-40 md:hidden" 
+          onClick={onClose}
+        />
+      )}
 
-      {/* MAIN NAVIGATION */}
-      <nav className="flex flex-col gap-3 flex-1 w-full px-3">
+      {/* Sidebar Container */}
+      <aside className={`
+        fixed md:sticky top-0 left-0 h-screen w-20 bg-sidebar-bg dark:bg-dark-sidebar 
+        flex flex-col items-center py-6 border-r border-gray-200 dark:border-gray-800 
+        transition-transform duration-300 z-50
+        ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+      `}>
         
-        {/* 1. HOME */}
+        {/* Mobile Close Button (Sirf mobile pe dikhega) */}
         <button 
-          onClick={() => setActiveTab('home')}
-          className={`w-full aspect-square rounded-xl flex items-center justify-center transition-colors ${activeTab === 'home' ? 'bg-primary text-white shadow-md' : 'text-text-muted hover:bg-primary-light hover:text-primary'}`} 
-          title="Home"
+          onClick={onClose} 
+          className="md:hidden absolute top-4 right-4 text-text-muted hover:text-red-500"
         >
-          <Home size={22} />
+          <X size={20} />
         </button>
-        
-        {/* 2. NOTIFICATIONS (Dummy) */}
-        <button 
-          onClick={(e) => handleDummyClick(e, 'Notifications')}
-          className="w-full aspect-square rounded-xl flex items-center justify-center text-text-muted hover:bg-primary-light hover:text-primary transition-colors" 
-          title="Notifications"
-        >
-          <Bell size={22} />
-        </button>
-        
-        {/* 3. MESSAGES (Dummy) */}
-        <button 
-          onClick={(e) => handleDummyClick(e, 'Messages')}
-          className="w-full aspect-square rounded-xl flex items-center justify-center text-text-muted hover:bg-primary-light hover:text-primary transition-colors" 
-          title="Messages"
-        >
-          <MessageSquare size={22} />
-        </button>
-        
-        {/* 4. ANALYTICS */}
-        <button 
-          onClick={() => setActiveTab('analytics')}
-          className={`w-full aspect-square rounded-xl flex items-center justify-center transition-colors ${activeTab === 'analytics' ? 'bg-primary text-white shadow-md' : 'text-text-muted hover:bg-primary-light hover:text-primary'}`} 
-          title="Analytics"
-        >
-          <BarChart2 size={22} />
-        </button>
-      </nav>
 
-      {/* BOTTOM NAVIGATION */}
-      <div className="flex flex-col gap-3 w-full px-3 mt-auto">
-        
-        {/* 5. SETTINGS (Ab toggle nahi karega, alert dega) */}
-        <button 
-          onClick={(e) => handleDummyClick(e, 'Settings')}
-          className="w-full aspect-square rounded-xl flex items-center justify-center text-text-muted hover:bg-primary-light hover:text-primary transition-colors" 
-          title="Settings"
-        >
-          <Settings size={22} />
-        </button>
-        
-        {/* 6. TRASH */}
-        <button 
-          onClick={() => setActiveTab('trash')}
-          className={`w-full aspect-square rounded-xl flex items-center justify-center transition-colors ${activeTab === 'trash' ? 'bg-primary text-white shadow-md' : 'text-text-muted hover:bg-primary-light hover:text-primary'}`} 
-          title="Trash"
-        >
-          <Trash2 size={22} />
-        </button>
-        
-        {/* 7. LOGOUT (Dummy) */}
-        <button 
-          onClick={(e) => handleDummyClick(e, 'Logout')}
-          className="w-full aspect-square rounded-xl flex items-center justify-center text-text-muted hover:bg-red-100 hover:text-red-500 transition-colors" 
-          title="Logout"
-        >
-          <LogOut size={22} />
-        </button>
-      </div>
+        {/* LOGO */}
+        <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white mb-10 shadow-lg shadow-primary/30 cursor-pointer hover:scale-105 transition-transform mt-4 md:mt-0" title="Taskboard">
+          <Layers size={20} strokeWidth={2.5} />
+        </div>
 
-    </aside>
+        {/* MAIN NAVIGATION */}
+        <nav className="flex flex-col gap-3 flex-1 w-full px-3">
+          <button onClick={() => handleTabClick('home')} className={`w-full aspect-square rounded-xl flex items-center justify-center transition-colors ${activeTab === 'home' ? 'bg-primary text-white shadow-md' : 'text-text-muted hover:bg-primary-light hover:text-primary'}`} title="Home">
+            <Home size={22} />
+          </button>
+          <button onClick={() => handleTabClick('notifications')} className="w-full aspect-square rounded-xl flex items-center justify-center text-text-muted hover:bg-primary-light hover:text-primary transition-colors" title="Notifications">
+            <Bell size={22} />
+          </button>
+          <button onClick={() => handleTabClick('messages')} className="w-full aspect-square rounded-xl flex items-center justify-center text-text-muted hover:bg-primary-light hover:text-primary transition-colors" title="Messages">
+            <MessageSquare size={22} />
+          </button>
+          <button onClick={() => handleTabClick('analytics')} className={`w-full aspect-square rounded-xl flex items-center justify-center transition-colors ${activeTab === 'analytics' ? 'bg-primary text-white shadow-md' : 'text-text-muted hover:bg-primary-light hover:text-primary'}`} title="Analytics">
+            <BarChart2 size={22} />
+          </button>
+        </nav>
+
+        {/* BOTTOM NAVIGATION */}
+        <div className="flex flex-col gap-3 w-full px-3 mt-auto">
+          <button onClick={() => handleTabClick('settings')} className="w-full aspect-square rounded-xl flex items-center justify-center text-text-muted hover:bg-primary-light hover:text-primary transition-colors" title="Settings">
+            <Settings size={22} />
+          </button>
+          <button onClick={() => handleTabClick('trash')} className={`w-full aspect-square rounded-xl flex items-center justify-center transition-colors ${activeTab === 'trash' ? 'bg-primary text-white shadow-md' : 'text-text-muted hover:bg-primary-light hover:text-primary'}`} title="Trash">
+            <Trash2 size={22} />
+          </button>
+          <button className="w-full aspect-square rounded-xl flex items-center justify-center text-text-muted hover:bg-red-100 hover:text-red-500 transition-colors" title="Logout">
+            <LogOut size={22} />
+          </button>
+        </div>
+      </aside>
+    </>
   );
 }
 
