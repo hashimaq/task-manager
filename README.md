@@ -1,16 +1,44 @@
-# React + Vite
+# Task Manager Web App 📋
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, fully responsive Task Manager application built with React and Vite. This project is inspired by the "Taskboard - Task Manager Dashboard" Figma template and focuses on clean UI, user-friendly functionality, and data persistence.
 
-Currently, two official plugins are available:
+## 🚀 Live Demo
+*   **Live URL:** [Add your Vercel/Netlify link here after deployment]
+*   **GitHub Repo:** github.com/hashimaq/task-manager
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+### Core Features:
+*   **CRUD Operations:** Add, edit, delete, and mark tasks as complete.
+*   **Task Details:** Each task includes a title, description, due date, and priority (Low, Medium, High).
+*   **Visual Feedback:** Completed tasks are visually distinct (struck through and faded).
+*   **Filtering:** Filter tasks by All, Active, and Completed.
+*   **Sorting:** Sort tasks by Due Date or Priority.
+*   **Local Storage:** Tasks are saved in the browser, so they persist after a page refresh.
+*   **Empty State:** A friendly message is displayed when there are no tasks.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Bonus Features:
+*   **Dark/Light Mode:** A fully functional theme toggle with local storage persistence.
+*   **Search Bar:** Real-time search functionality to find tasks by title.
+*   **Drag and Drop:** Reorder tasks easily using the `@dnd-kit` library.
+*   **Trash System:** Deleted tasks are moved to a Trash section where they can be restored or permanently deleted.
+*   **Analytics Dashboard:** A simple stats page showing total, completed, and pending tasks.
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
+*   **Frontend:** React (Vite), JavaScript
+*   **Styling:** Tailwind CSS (v4)
+*   **Icons:** Lucide React
+*   **Drag & Drop:** @dnd-kit
+*   **Deployment:** Vercel / Netlify
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📁 Folder Structure
+
+```text
+src/
+│
+├── components/       # Reusable UI components (Sidebar, Header, TaskItem, etc.)
+├── hooks/            # Custom hooks (useLocalStorage, useTaskManager)
+├── utils/            # Helper functions (filterTasks, sortTasks)
+├── App.jsx           # Main application component
+├── index.css         # Global styles and Tailwind configuration
+└── main.jsx          # Application entry point
