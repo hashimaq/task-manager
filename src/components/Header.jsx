@@ -1,58 +1,24 @@
-import { Search, Moon, Sun, Menu } from 'lucide-react';
+import { Moon, Search, Sun } from 'lucide-react'
 
-function Header({ isDark, toggleTheme, searchQuery, setSearchQuery, onMenuClick }) {
+export default function Header({ isDark, toggleTheme, searchQuery, setSearchQuery, activeTab }) {
+  const themeLabel = isDark ? 'Use light theme' : 'Use dark theme'
+
   return (
-    <header className="h-[80px] bg-sidebar-bg dark:bg-dark-sidebar flex items-center justify-between px-4 md:px-8 border-b border-gray-200 dark:border-gray-800 transition-colors sticky top-0 z-30">
-      
-      {/* Left Side (Menu + Search) */}
-      <div className="flex items-center gap-3 w-full max-w-md">
-        {/* Hamburger Menu */}
-        <button onClick={onMenuClick} className="md:hidden p-2 -ml-2 text-text-muted hover:text-primary">
-          <Menu size={24} />
-        </button>
-
-        {/* Search Bar */}
-        <div className="flex items-center gap-3 w-full bg-gray-100 dark:bg-[#2A2A35] px-3 md:px-4 py-2.5 rounded-lg border border-transparent focus-within:border-primary/50 transition-all">
-          <Search size={18} className="text-text-muted shrink-0" />
-          <input
-            type="text"
-            placeholder="Search..."
-            value={searchQuery} 
-            onChange={(e) => setSearchQuery(e.target.value)} 
-            className="bg-transparent border-none outline-none text-sm w-full text-text-main dark:text-white placeholder:text-text-muted"
-          />
-        </div>
-      </div>
-
-      {/* Right Side (Theme + Profile) */}
-      <div className="flex items-center gap-3 md:gap-6 pl-4">
-        
-        {/* Theme Toggle */}
-        <button onClick={toggleTheme} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-text-muted transition-colors shrink-0">
-          {isDark ? <Sun size={20} /> : <Moon size={20} />}
-        </button>
-
-        {/* Profile Section */}
-        <div className="flex items-center gap-3 cursor-pointer">
-          
-          {/* Profile Image (Ye mobile pe bhi dikhegi) */}
-          <img 
-            src="/hashim.jpg" 
-            alt="User avatar" 
-            className="w-9 h-9 md:w-10 md:h-10 rounded-full object-cover border-2 border-transparent hover:border-primary transition-all shrink-0" 
-          />
-          
-          {/* Naam aur Email (Ye sirf desktop pe dikhenge: hidden md:flex) */}
-          <div className="hidden md:flex flex-col min-w-0 pr-2">
-            <span className="text-[14px] font-bold text-text-main dark:text-white leading-tight truncate">Hashim Qureshi</span>
-            <span className="text-[12px] text-text-muted truncate">hashim.qureshi@extravis.co</span>
-          </div>
-
-        </div>
-      </div>
-
+    <header className="flex h-16 shrink-0 items-center gap-3 border-b border-line bg-panel px-4 sm:px-7">
+      <strong className="hidden text-lg tracking-tight sm:block">Taskboard</strong>
+      {activeTab === 'home' && (
+        <label className="flex min-w-0 max-w-sm flex-1 items-center gap-2 rounded-lg border border-line bg-page px-3 text-muted focus-within:border-accent sm:ml-6">
+          <Search size={16} />
+          <input type="search" aria-label="Search cards" placeholder="Search cards" value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)} className="h-9 min-w-0 flex-1 text-ink outline-none" />
+        </label>
+      )}
+      <button type="button" className="icon ml-auto hover:text-accent dark:hover:text-warning"
+        onClick={toggleTheme} title={themeLabel} aria-label={themeLabel}>
+        {isDark ? <Sun size={19} /> : <Moon size={19} />}
+      </button>
+      <img src="/hashim.jpg" alt="Hashim Qureshi" className="size-8 rounded-full object-cover ring-2 ring-line" />
+      <span className="hidden font-medium lg:block">Hashim Qureshi</span>
     </header>
-  );
+  )
 }
-
-export default Header;

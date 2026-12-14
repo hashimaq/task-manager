@@ -1,57 +1,35 @@
-import { RotateCcw, Trash2, AlertCircle } from 'lucide-react';
+import { RotateCcw, Trash2 } from 'lucide-react'
 
-function TrashView({ trash, onRestore, onEmptyTrash }) {
+export default function TrashView({ trash, onRestore, onEmptyTrash }) {
   return (
-    <div className="max-w-4xl mx-auto mt-10">
-      <div className="flex justify-between items-center mb-8">
+    <section className="mx-auto max-w-4xl">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-[32px] font-bold text-text-main dark:text-white tracking-tight mb-2">
-            Trash
-          </h1>
-          <p className="text-text-muted">Deleted tasks are stored here. Restore or delete them permanently.</p>
+          <h1>Trash</h1>
+          <p className="mt-1 text-muted">{trash.length} deleted {trash.length === 1 ? 'card' : 'cards'}</p>
         </div>
-        {trash.length > 0 && (
-          <button 
-            onClick={onEmptyTrash}
-            className="flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors text-sm font-semibold"
-          >
-            <Trash2 size={16} /> Empty Trash
-          </button>
+        <button className="btn bg-red-700 text-white enabled:hover:bg-red-600" disabled={!trash.length} onClick={onEmptyTrash}>
+          <Trash2 size={16} />Empty Trash
+        </button>
+      </header>
+      <div className="surface divide-y divide-line">
+        {!trash.length && (
+          <div className="py-16 text-center text-muted">
+            <Trash2 className="mx-auto mb-4" size={32} />Trash is empty
+          </div>
         )}
-      </div>
-
-      {trash.length === 0 ? (
-        <div className="border border-dashed border-gray-300 dark:border-gray-700 rounded-2xl p-16 flex flex-col items-center justify-center">
-          <AlertCircle size={48} className="text-text-muted mb-4" />
-          <h3 className="text-lg font-bold text-text-main dark:text-white mb-2">Trash is Empty</h3>
-          <p className="text-sm text-text-muted text-center max-w-xs">
-            Tasks you delete will appear here. You can restore them anytime.
-          </p>
-        </div>
-      ) : (
-        <div className="grid gap-4">
-          {trash.map((task) => (
-            <div key={task.id} className="card-base p-5 flex justify-between items-center">
-              <div>
-                <h3 className="text-[16px] font-bold text-text-main dark:text-white mb-1">
-                  {task.title}
-                </h3>
-                <p className="text-sm text-text-muted">{task.description || 'No description'}</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <button 
-                  onClick={() => onRestore(task.id)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold text-blue-500 bg-blue-50 dark:bg-blue-900/20 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors"
-                >
-                  <RotateCcw size={16} /> Restore
-                </button>
-              </div>
+        {trash.map(task => (
+          <article key={task.id} className="flex items-center justify-between gap-4 p-4 sm:p-6">
+            <div className="min-w-0 wrap-anywhere">
+              <h2 className="font-semibold">{task.title}</h2>
+              {task.description && <p className="mt-1 line-clamp-2 text-muted">{task.description}</p>}
             </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
+            <button className="btn bg-accent/10 text-accent" onClick={() => onRestore(task.id)}>
+              <RotateCcw size={15} />Restore
+            </button>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
 }
-
-export default TrashView;

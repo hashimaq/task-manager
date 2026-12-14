@@ -1,60 +1,45 @@
-import { CheckCircle2, Clock, ListTodo, AlertTriangle } from 'lucide-react';
+import { CircleCheck, Flag, Layers, Timer } from 'lucide-react'
 
-function AnalyticsView({ tasks }) {
-  // Data Calculate karo
-  const totalTasks = tasks.length;
-  const completedTasks = tasks.filter(t => t.completed).length;
-  const activeTasks = totalTasks - completedTasks;
-  const highPriorityPending = tasks.filter(t => t.priority === 'High' && !t.completed).length;
-
-  // Card banane ka helper
-  const StatCard = ({ title, value, icon, colorClass }) => (
-    <div className="card-base p-6 flex items-center gap-4">
-      <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${colorClass}`}>
-        {icon}
-      </div>
-      <div>
-        <p className="text-sm font-medium text-text-muted">{title}</p>
-        <h3 className="text-2xl font-bold text-text-main dark:text-white">{value}</h3>
-      </div>
-    </div>
-  );
+export default function AnalyticsView({ tasks, columns }) {
+  const active = tasks.filter(task => task.status !== 'done')
+  const completed = tasks.length - active.length
+  const high = active.filter(task => task.priority?.toLowerCase() === 'high').length
+  const stats = [
+    ['Total Tasks', tasks.length, Layers, 'text-accent'],
+    ['Completed', completed, CircleCheck, 'text-success'],
+    ['Active', active.length, Timer, 'text-violet'],
+    ['High Priority Pending', high, Flag, 'text-danger'],
+  ]
+  const percent = count => Math.round(count * 100 / (tasks.length || 1))
 
   return (
-    <div className="max-w-4xl mx-auto mt-10">
-      <h1 className="text-[32px] font-bold text-text-main dark:text-white tracking-tight mb-2">
-        Task Analytics
-      </h1>
-      <p className="text-text-muted mb-8">A quick overview of your productivity.</p>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <StatCard 
-          title="Total Tasks" 
-          value={totalTasks} 
-          icon={<ListTodo size={24} />} 
-          colorClass="bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400" 
-        />
-        <StatCard 
-          title="Completed Tasks" 
-          value={completedTasks} 
-          icon={<CheckCircle2 size={24} />} 
-          colorClass="bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400" 
-        />
-        <StatCard 
-          title="Active Tasks" 
-          value={activeTasks} 
-          icon={<Clock size={24} />} 
-          colorClass="bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400" 
-        />
-        <StatCard 
-          title="High Priority Pending" 
-          value={highPriorityPending} 
-          icon={<AlertTriangle size={24} />} 
-          colorClass="bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400" 
-        />
+    <section className="mx-auto max-w-6xl">
+      <h1>Analytics</h1>
+      <p className="mt-1 text-muted">An overview of your board</p>
+      <div className="my-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {stats.map(([label, count, Icon, color]) => (
+          <div key={label} className={'surface flex flex-col items-start p-4 sm:p-6 ' + color}>
+            <span className="rounded-xl bg-current/10 p-2.5"><Icon size={21} /></span>
+            <h2 className="mt-5 mb-2 text-sm font-medium text-muted">{label}</h2>
+            <strong className="mt-auto text-3xl font-semibold text-ink">{count}</strong>
+          </div>
+        ))}
       </div>
-    </div>
-  );
+      <div className="surface p-5 sm:p-7">
+        <h2 className="text-lg font-semibold">Cards by list</h2>
+        <p className="mt-1 text-muted">{percent(completed)}% of all cards completed</p>
+        {columns.map(column => {
+          const count = tasks.filter(task => task.status === column.id).length
+          return (
+            <div key={column.id} className="mt-6">
+              <div className="mb-2 flex justify-between gap-3 wrap-anywhere">{column.title}<strong>{count}</strong></div>
+              <div className="h-2 overflow-hidden rounded-full bg-line">
+                <div className={'h-full rounded-full ' + (column.id === 'done' ? 'bg-success' : 'bg-accent')} style={{ width: percent(count) + '%' }} />
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </section>
+  )
 }
-
-export default AnalyticsView;
