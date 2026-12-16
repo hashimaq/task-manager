@@ -9,7 +9,6 @@ import TaskItem, { TaskCard } from "./TaskItem";
 
 const COLUMN_PREFIX = "column:";
 
-// Only keyboard drags should fall back to the nearest list outside a target.
 const collisionDetection = (args) => {
   const hits = pointerWithin(args);
   if (!args.pointerCoordinates) return closestCorners(args);
@@ -17,7 +16,7 @@ const collisionDetection = (args) => {
   return cards.length ? cards : hits;
 };
 
-function Column({ column, tasks, onAddTask, onToggleTask, onEditTask, onDeleteTask }) {
+function Column({ column, tasks, onAddTask, onToggleTask, onEditTask, onDeleteTask, onCardClick }) {
   const { setNodeRef, isOver } = useDroppable({ id: COLUMN_PREFIX + column.id });
 
   return (
@@ -33,11 +32,17 @@ function Column({ column, tasks, onAddTask, onToggleTask, onEditTask, onDeleteTa
         <span className="ml-auto rounded-full bg-hover px-2 text-xs text-muted">{tasks.length}</span>
       </header>
 
-      {/* min-h-0 lets only the card list scroll when the column gets tall */}
       <SortableContext items={tasks.map((t) => t.id)} strategy={verticalListSortingStrategy}>
         <ul className="m-0 flex min-h-0 list-none flex-col gap-2 overflow-y-auto p-2">
           {tasks.map((task) => (
-            <TaskItem key={task.id} task={task} onToggle={onToggleTask} onEdit={onEditTask} onDelete={onDeleteTask} />
+            <TaskItem
+              key={task.id}
+              task={task}
+              onToggle={onToggleTask}
+              onEdit={onEditTask}
+              onDelete={onDeleteTask}
+              onCardClick={onCardClick}
+            />
           ))}
         </ul>
       </SortableContext>
@@ -107,7 +112,7 @@ function AddColumn({ onAddColumn }) {
 
 export default function KanbanBoard({
   columns = [], tasks = [],
-  onMoveTask, onAddTask, onAddColumn, onToggleTask, onEditTask, onDeleteTask,
+  onMoveTask, onAddTask, onAddColumn, onToggleTask, onEditTask, onDeleteTask, onCardClick,
 }) {
   const [activeId, setActiveId] = useState(null);
   const activeTask = tasks.find((t) => t.id === activeId);
@@ -139,7 +144,6 @@ export default function KanbanBoard({
       onDragEnd={handleDragEnd}
       onDragCancel={() => setActiveId(null)}
     >
-      {/* items-start = each column is only as tall as its content */}
       <div className="flex h-full items-start gap-4 overflow-x-auto overflow-y-hidden px-0.5 pb-3 pt-1">
         {columns.map((column) => (
           <Column
@@ -150,6 +154,7 @@ export default function KanbanBoard({
             onToggleTask={onToggleTask}
             onEditTask={onEditTask}
             onDeleteTask={onDeleteTask}
+            onCardClick={onCardClick}
           />
         ))}
         <AddColumn onAddColumn={onAddColumn} />

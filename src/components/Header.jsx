@@ -5,7 +5,7 @@ export default function Header({ isDark, toggleTheme, searchQuery, setSearchQuer
 
   return (
     <header className="flex h-16 shrink-0 items-center gap-3 border-b border-line bg-panel px-4 sm:px-7">
-      <strong className="hidden text-lg tracking-tight sm:block">Taskboard</strong>
+      <strong className="hidden text-lg tracking-tight sm:block">Task Manager</strong>
       {activeTab === 'home' && (
         <label className="flex min-w-0 max-w-sm flex-1 items-center gap-2 rounded-lg border border-line bg-page px-3 text-muted focus-within:border-accent sm:ml-6">
           <Search size={16} />

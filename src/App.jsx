@@ -2,6 +2,7 @@ import { useState, useLayoutEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import TaskForm from './components/TaskForm';
+import TaskDetailModal from './components/TaskDetailModal';
 import HomeView from './components/HomeView';
 import AnalyticsView from './components/AnalyticsView';
 import TrashView from './components/TrashView';
@@ -10,6 +11,7 @@ import useTaskManager from './hooks/useTaskManager';
 function App() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
+  const [selectedTask, setSelectedTask] = useState(null);
   const [isDark, setIsDark] = useState(() => {
     try {
       return localStorage.getItem('theme') !== 'light';
@@ -52,6 +54,22 @@ function App() {
     setEditingTask(null);
   };
 
+  // Card click -> modal khule
+  const handleCardClick = (task) => {
+    setSelectedTask(task);
+  };
+
+  // Modal se edit click -> modal band, form khule
+  const handleModalEdit = (task) => {
+    setSelectedTask(null);
+    handleEditClick(task);
+  };
+
+  // selectedTask ko latest tasks se sync rakho (agar edit/drag ho)
+  const currentSelectedTask = selectedTask
+    ? tasks.find(t => t.id === selectedTask.id) || selectedTask
+    : null;
+
   return (
     <div className="flex h-dvh flex-col-reverse md:flex-row">
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
@@ -78,6 +96,7 @@ function App() {
               onEditTask={handleEditClick}
               onAddColumn={handleAddColumn}
               onMoveTask={handleMoveTask}
+              onCardClick={handleCardClick}
             />
           )}
 
@@ -94,6 +113,15 @@ function App() {
               editingTask={editingTask}
               columns={columns}
               defaultStatus={defaultStatus}
+            />
+          )}
+
+          {currentSelectedTask && (
+            <TaskDetailModal
+              task={currentSelectedTask}
+              columns={columns}
+              onClose={() => setSelectedTask(null)}
+              onEdit={handleModalEdit}
             />
           )}
 
